@@ -37,6 +37,10 @@ li::before{content:"0" counter(s);grid-row:span 2;align-self:start;background:va
 li span{font-size:.85rem;color:#ccc}
 footer{border-top:3px solid var(--gold);justify-content:center;flex-wrap:wrap;font-size:.9rem}
 footer a{color:var(--gold);text-decoration:none}
+.card{display:block;text-decoration:none;color:#fff;margin-bottom:16px}
+.card h3{margin-bottom:8px}
+.card p{color:#ccc;line-height:1.5}
+.card span{display:block;margin-top:14px;background:var(--gold);color:#111;font-weight:700;text-align:center;border-radius:8px;padding:14px}
 </style>
 </head>
 <body>
@@ -46,25 +50,25 @@ footer a{color:var(--gold);text-decoration:none}
 </header>
 
 <main>
-  <h2>Connect your WhatsApp account</h2>
-  <p class="intro">Pair your device securely with the ADMIN bot to enable WhatsApp messaging</p>
+  <h2>ADMIN-MD Sessions</h2>
+  <p class="intro">Choose how to connect your WhatsApp account to the ADMIN bot</p>
 
-  <form class="card" id="pairForm">
-    <h3>🔗 DEVICE PAIRING</h3>
-    <label for="number">WhatsApp phone number</label>
-    <input id="number" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel" required>
-    <button id="btn">✨ Generate pairing code</button>
-    <div id="result" role="status"></div>
-    <p class="note">Linking gives the bot access to your WhatsApp account. Only continue if you trust it. You can remove it any time under Linked Devices.</p>
-  </form>
-
-  <h3 class="how">How to connect</h3>
-  <ol>
-    <li><strong>Enter your WhatsApp number</strong><span>Include country code, e.g. +1, +44, +91</span></li>
-    <li><strong>Tap "Generate pairing code"</strong><span>A unique 8-digit code will be created</span></li>
-    <li><strong>Open WhatsApp on your phone</strong><span>Go to Settings &gt; Linked Devices &gt; Link a Device &gt; Link with phone number</span></li>
-    <li><strong>Enter the pairing code in WhatsApp</strong><span>Pairing completes automatically within 60 seconds</span></li>
-  </ol>
+  <a class="card" href="/pair">
+    <h3>🔗 Pair code</h3>
+    <p>Enter your number and type the code into WhatsApp. Best if you only have one phone.</p>
+    <span>Get pairing code</span>
+  </a>
+  <a class="card" href="/qr">
+    <h3>📷 QR code</h3>
+    <p>Scan the code with WhatsApp from a second screen.</p>
+    <span>Show QR code</span>
+  </a>
+  <a class="card" href="https://t.me/ONLYCHILDFF">
+    <h3>💬 Need help?</h3>
+    <p>Ask ADMIN about setup or deploying your bot.</p>
+    <span>Message on Telegram</span>
+  </a>
+  <p class="note">Linking gives the bot access to your WhatsApp account. Only continue if you trust it. You can remove it any time under Linked Devices.</p>
 </main>
 
 <footer>
@@ -74,33 +78,5 @@ footer a{color:var(--gold);text-decoration:none}
   <span>v2.1.4</span>
 </footer>
 
-<script>
-const form = document.getElementById('pairForm');
-const btn = document.getElementById('btn');
-const result = document.getElementById('result');
-
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const number = document.getElementById('number').value.replace(/\D/g, '');
-  if (number.length < 8) {
-    result.textContent = 'Enter your full number with country code.';
-    return;
-  }
-  btn.disabled = true;
-  result.textContent = 'Generating code…';
-  try {
-    // Change '/code' if your server uses a different pairing route
-    const res = await fetch('/code?number=' + number);
-    const data = await res.json();
-    if (!res.ok || !data.code || !/^[A-Z0-9-]{8,9}$/i.test(data.code)) throw new Error();
-    result.innerHTML = 'Your pairing code<b></b>';
-    result.querySelector('b').textContent = data.code;
-  } catch {
-    result.textContent = 'Could not get a code. Check that the server is running, then try again.';
-  } finally {
-    btn.disabled = false;
-  }
-});
-</script>
 </body>
 </html>
