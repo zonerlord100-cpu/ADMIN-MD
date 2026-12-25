@@ -1,8 +1,8 @@
 
 {
-    "name": "arslan-md",
-    "description": "A whatsApp bot based on Baileysjs linrary (Ts+Js) with Multi Device support",
-    "repository": "https://github.com/Arslan-MD/Arslan-Pairing-Site",
+    "name": "admin-md",
+    "description": "ADMIN-MD WhatsApp pairing code and QR session site.",
+    "repository": "https://github.com/zonerlord100-cpu/ADMIN-MD-",
     "logo": "https://files.catbox.moe/a6chsf.jpg",
     "keywords": ["nodejs", "bot", "whatsapp bot", "whatsapp automation", "multi device"],
     "buildpacks": [

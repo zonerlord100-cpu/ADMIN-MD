@@ -4,7 +4,7 @@
  * 8 digit pair codes
 
 
-* [Heroku](  https://heroku.com/deploy?template=https://github.com/zonerlord100-cpu/ADMIN-MD)
+* [Heroku](  https://heroku.com/deploy?template=https://github.com/zonerlord100-cpu/ADMIN-MD-)
  
  all regards to
  > ADMIN-MD Official

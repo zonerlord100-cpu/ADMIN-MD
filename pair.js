@@ -58,7 +58,7 @@ router.get('/', async (req, res) => {
 
 ╔════════════════════◇
 ║ 『 FOR HELP 』
-║❍ Owner: +2349129090283
+║❍ Owner: ADMIN (+2349129090283)
 ║❍ Telegram: https://t.me/ONLYCHILDFF
 ╚════════════════════╝
 𒂀 Enjoy ADMIN-MD`;
