@@ -2,7 +2,7 @@
 {
     "name": "admin-md",
     "description": "ADMIN-MD WhatsApp pairing code and QR session site.",
-    "repository": "https://github.com/zonerlord100-cpu/ADMIN-MD-",
+    "repository": "https://github.com/zonerlord100-cpu/ADMIN-MD",
     "logo": "https://files.catbox.moe/a6chsf.jpg",
     "keywords": ["nodejs", "bot", "whatsapp bot", "whatsapp automation", "multi device"],
     "buildpacks": [
