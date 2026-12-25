@@ -1,12 +1,12 @@
 {
-  "name": "arslan-pairing-site",
+  "name": "admin-md-pairing-site",
   "version": "0.0.1",
-  "description": "A multi functional whatsapp bot Web paircode Created By ArslanMD Official.",
-  "main": "arslan.js",
+  "description": "ADMIN-MD WhatsApp pairing code and QR session site.",
+  "main": "admin.js",
   "scripts": {
-    "start": "pm2 start arslan.js --deep-monitoring --attach --name Arslan-MD",
-    "stop": "pm2 stop Arslan-MD",
-    "restart": "pm2 restart Arslan-MD"
+    "start": "pm2 start admin.js --deep-monitoring --attach --name ADMIN-MD",
+    "stop": "pm2 stop ADMIN-MD",
+    "restart": "pm2 restart ADMIN-MD"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "npm:wileys",              

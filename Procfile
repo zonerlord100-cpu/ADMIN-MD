@@ -1,1 +1,1 @@
-worker: node server.js
+web: node admin.js
