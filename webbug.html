@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c10">
+  <title>ADMIN-MD Dashboard Preview</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c10;
+      --card: #15171e;
+      --line: #262933;
+      --text: #eef0f4;
+      --muted: #9aa0ab;
+      --accent: #ff2b2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .layout { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    header, .notice, .panel, .stat {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+    .brand { font-size: 20px; font-weight: 800; }
+    .brand b { color: var(--accent); }
+    .back { color: var(--muted); text-decoration: none; }
+    h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); }
+    h2 { margin: 0 0 14px; font-size: 18px; }
+    .muted { color: var(--muted); }
+    .notice {
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+      background: color-mix(in srgb, var(--accent) 10%, var(--card));
+    }
+    .notice strong { color: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+    .stat { padding: 18px; }
+    .stat b { display: block; color: var(--accent); font-size: 26px; }
+    .columns { display: grid; grid-template-columns: 1.2fr .8fr; gap: 14px; }
+    .panel { padding: 18px; margin-bottom: 14px; }
+    .placeholder {
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+    .device {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .device:last-child { border-bottom: 0; }
+    .status { color: var(--muted); font-size: 13px; }
+    .disabled {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      cursor: not-allowed;
+    }
+    footer { padding: 12px 0 24px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 700px) {
+      .layout { padding: 14px; }
+      header { padding: 14px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .columns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <header>
+      <div class="brand">ADMIN-<b>MD</b></div>
+      <a class="back" href="/">Back to pairing</a>
+    </header>
+
+    <div class="notice">
+      <strong>Static preview only.</strong>
+      The dashboard backend is not part of this site. These are sample display values;
+      no devices are being monitored, located, locked, or changed. Controls are inactive.
+    </div>
+
+    <h1>Dashboard</h1>
+    <p class="muted">A visual preview of the proposed ADMIN-MD control panel.</p>
+
+    <section class="stats" aria-label="Sample dashboard statistics">
+      <div class="stat"><b>—</b><span class="muted">Devices</span></div>
+      <div class="stat"><b>—</b><span class="muted">Online</span></div>
+      <div class="stat"><b>—</b><span class="muted">Activity</span></div>
+      <div class="stat"><b>Preview</b><span class="muted">System status</span></div>
+    </section>
+
+    <div class="columns">
+      <section class="panel">
+        <h2>Devices</h2>
+        <div class="device">
+          <div><strong>Example device</strong><div class="status">Sample only · no live connection</div></div>
+          <button class="disabled" type="button" disabled>Details</button>
+        </div>
+        <div class="device">
+          <div><strong>Example phone</strong><div class="status">Sample only · no live connection</div></div>
+          <button class="disabled" type="button" disabled>Details</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Map preview</h2>
+        <div class="placeholder">No map or location data is loaded in this preview.</div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Activity</h2>
+      <p class="muted">Sample activity would appear here when a dashboard backend is implemented.</p>
+      <button class="disabled" type="button" disabled>Refresh (inactive)</button>
+    </section>
+
+    <footer>ADMIN-MD · Static UI preview — no account or device data is collected.</footer>
+  </main>
+</body>
+</html>
